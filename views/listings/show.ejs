@@ -1,0 +1,90 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="listing-row row">
+        <div class="col-6">
+    <div class="card">
+  <img src="<%=listing.image.url%>" class="card-img-top show-img col-4" alt="listing image">
+   
+  <div class="card-body">
+    <h5 class="card-title"><b><%=listing.title%></b></h5>
+    <p class="card-text">
+      <p>Owned by <i><%=listing.owner.username%></i></p>
+        <p>&#8377;<%=listing.price.toLocaleString("en-IN")%> </p>
+        <p><%=listing.description%></p>
+        <p><%=listing.location%></p>
+        <p><%=listing.country%></p>
+    </p>
+    
+  </div>
+    </div>
+    <% if(curruser && curruser._id.equals(listing.owner._id)) {%>
+    <div class="row-btn">
+    <a href="/listings/<%=listing.id%>/edit"><button class="btn btn-dark">Edit</button></a>
+    <br><br>
+    <form method="POST" action="/listings/<%=listing.id%>?_method=DELETE">
+        <button class="btn btn-dark">Delete</button>
+    </form>
+    </div>
+    <% } %>
+    </div>
+    </div>
+    <div class="col-6 offset-3">
+      <% if(curruser) { %>
+      <hr>
+      <h4>Leave a Review!</h4>
+      <form method="POST" action="/listings/<%=listing._id%>/reviews" novalidate class="needs-validation">
+        <div>
+          <label for="rating" class="form-label">Rating</label>
+          <fieldset class="starability-slot">
+  <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+        </div>
+        <div>
+          <label for="comment" class="form-label">Comments</label>
+          <textarea name="review[comment]" id="comment" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please write a comment.</div>
+        </div>
+        <br>
+        <button class="btn btn-dark">Add</button>
+      </form>
+      <% } %>
+       <hr>
+      <div class="row">
+      <p>All Reviews</p>
+        <% for(review of listing.reviews){ %>
+      <div class="card col-6 ms-4 border border-dark" style="width: 18rem">
+  <div class="card-body">
+    <h5 class="card-title"><%= review.author.username %></h5>
+    <p class="card-text"><%=review.comment%></p>
+     <p class="starability-result" data-rating=<%=review.rating%> >
+  </p>
+   <% if(curruser && curruser._id.equals(review.author._id)) {%>
+  <form method="POST" class="mb-3" action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE">
+    <button class="btn btn-dark btn-sm">Delete</button>
+  </form>
+   <% } %>
+  </div>
+</div>
+ <%}%>
+    </div>
+    </div>
+</body>
+
+
+
+
+<!-- <ul>
+       <% for(review of listing.reviews){ %>
+        <p><%=review.comment%>, <%=review.rating%></p>
+        <%}%>
+        </ul> -->

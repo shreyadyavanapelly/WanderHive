@@ -1,0 +1,21 @@
+<% layout("/layouts/boilerplate") %>
+<h2 class="mb-4">My favourites</h2>
+<div class="row row-cols-lg-3 row-cols-md-2">
+    <% if(favourites.length===0){%>
+        <p>You dont have favourites yet</p>
+        <% } %>
+        <% for(let listing of favourites){ %>
+            <div class="card cols">
+                <a href="/listings/<%=listing._id%>">
+                    <img src="<%=listing.image.url %>" class="card-img" style="height:20rem">
+                </a>
+                <div class="card-body">
+                    <b><p class="card-text"><%=listing.title%></p></b>
+                    <p class="card-text"><%=listing.price.toLocaleString("en-IN")%>/night</p>
+                </div>
+                <form action="/favourites/<%=listing._id%>" method="POST">
+                    <button class="btn btn-light"><i class="fa-solid fa-heart"></i></button>
+                </form>
+            </div>
+            <%}%>
+</div>

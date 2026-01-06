@@ -1,0 +1,50 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="cont offset-2 col-6">
+    <h3>Edit your Listing</h3>
+     <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+         <div>
+            <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+         <div class="valid-feedback">Title looks good!</div>
+        </div>
+        <br>
+         <div>
+            <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control" required><%=listing.description%></textarea>
+        <div class="invalid-feedback">Description is required</div>
+        </div>
+        <br>
+        <p>Original listing image</p> <br>
+        <div>
+            <img src="<%=listing.image.url%>" alt="preview image" style="width:250px;height:200px;object-fit: cover;">
+        </div>
+         <div>
+            <label for="image" class="form-label">Image</label>
+        <input name="listing[image]" type="file" class="form-control" >
+         </div>
+        <br>
+        <div class="row">
+         <div class="col-4">
+            <label for="price" class="form-label">Price</label>
+        <input name="listing[price]"  value="<%=listing.price%>" type="number" class="form-control" required>
+         <div class="invalid-feedback">Please enter a valid price</div>
+         </div>
+        <br>
+         <div class="col-8">
+            <label for="country" class="form-label">Country</label>
+        <input name="listing[country]"  value="<%=listing.country%>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter the country</div>
+         </div>
+         </div>
+        <br>
+         <div>
+            <label for="location" class="form-label">Location</label>
+        <input name="listing[location]"  value="<%=listing.location%>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter the location</div>
+        </div>
+        <br>
+        <button class="btn btn-dark">Edit</button>
+    </form>
+    </div>
+</body>

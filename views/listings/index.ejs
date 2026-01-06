@@ -1,0 +1,23 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row row-cols-lg-3 row-cols-md-2">
+ <% for(let listing of allListings) {%>
+    <div class="card col">
+       <a href="/listings/<%=listing._id%>">
+  <img src="<%=listing.image.url%>" class="card-img" alt="listing image" style="height:20rem">
+  </a>
+  <div class="card-body">
+    <b><p class="card-text"><%=listing.title%></p></b>
+    <p class="card-text">&#8377;<%=listing.price.toLocaleString("en-IN")%>/night</p>
+  </div>
+  <form action="/favourites/<%=listing._id%>" method="POST">
+    <button class="btn btn-light" type="submit"><% if(favouriteIds.includes(listing._id.toString())){%><i class="fa-solid fa-heart"></i><%} else{%><i class="fa-regular fa-heart"></i><% } %></button>
+  </form>
+</div>
+<% } %>
+</div>
+
+    <!-- <ul>
+        <% for(let listing of allListings) {%>
+            <li><a href="/listings/<%=listing._id%>"><%=listing.title%></a></li>
+       <% } %>
+    </ul> -->
