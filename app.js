@@ -92,7 +92,9 @@ app.use((req, res, next) => {
   next(new ExpressError(404, "Page not found"));
 });
 
-
+app.get("/",(req,res)=>{
+  res.redirect("/listings");
+})
 app.use((err, req, res, next) => {
   const { status = 500, message = "Something went wrong" } = err;
   res.status(status).render("error.ejs", { message });
