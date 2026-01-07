@@ -24,7 +24,7 @@ module.exports.logoutForm=(req,res,next)=>{
      if(err){
        return next(err);
      }
-      req.flash("success","Welcome to Wanderlust");
+      req.flash("success","Welcome to WanderHive");
     res.redirect("/listings");
     });
     }catch(e){
@@ -38,7 +38,7 @@ module.exports.logoutForm=(req,res,next)=>{
  };
 
  module.exports.login=async(req,res)=>{
-   req.flash("success","Welcome back to Wanderlust");
+   req.flash("success","Welcome back to WanderHive");
    let url=res.locals.redirectUrl || "/listings";
    res.redirect(url);
  };
