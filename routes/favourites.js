@@ -19,6 +19,20 @@ router.post("/:id",saveRedirectUrl,isLoggedIn,wrapAsync(async(req,res)=>{
     await user.save();
     res.redirect("/listings");
 }));
+router.get("/:id",saveRedirectUrl,isLoggedIn,wrapAsync(async(req,res)=>{
+    const {id}=req.params;
+    const user=await User.findById(req.user._id);
+    const index=user.favourites.findIndex(fav=> fav.toString()===id);
+    if(index=== -1){
+        user.favourites.push(id);
+        req.flash("success","Added to favourites");
+    }else{
+        user.favourites.splice(index,1);
+        req.flash("success","Removed from favourites");
+    }
+    await user.save();
+    res.redirect("/listings");
+}));
 
 router.get("/",isLoggedIn,wrapAsync(async(req,res)=>{
     const user=await User.findById(req.user._id).populate("favourites");
