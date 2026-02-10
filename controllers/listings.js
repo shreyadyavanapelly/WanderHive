@@ -1,13 +1,36 @@
 const Listing=require("../models/listing.js");
 
 module.exports.index=async(req,res,next)=>{
-    try{
-    const allListings= await Listing.find({});
+     try{
+    let {search,priceRange}=req.query;
+    let query={};
+    if(search && search.trim(0 !=="")){
+        search=search.trim();
+        query.$or=[
+            {title:{$regex:search,$options:"i"}},
+            {location:{$regex:search,$options:"i"}}
+        ];
+    }
+    if(priceRange){
+        query.price={};
+        if(priceRange==="0-1000"){
+            query.price={$gte:0,$lte:1000};
+        }else if(priceRange==="1000-3000"){
+query.price={$gte:1000,$lte:3000};
+        }else if(priceRange==="3000-5000"){
+query.price={$gte:3000,$lte:5000};
+        }else if(priceRange==="5000-10000"){
+query.price={$gte:5000,$lte:10000};
+        }else{
+query.price={$gte:10000};
+        }
+    }
+    const listings=await(Listing.find(query));
     let favouriteIds=[];
     if(req.user){
         favouriteIds=req.user.favourites.map(id=> id.toString());
     }
-    return res.render("listings/index.ejs",{allListings,favouriteIds});
+    return res.render("listings/index.ejs",{favouriteIds,listings,search,priceRange});
 }catch(err){
     return next(err);
 }

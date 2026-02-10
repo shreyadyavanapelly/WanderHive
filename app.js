@@ -78,6 +78,8 @@ app.use((req,res,next)=>{
     res.locals.success=req.flash("success");
     res.locals.error=req.flash("error");
     res.locals.curruser=req.user;
+    res.locals.search=req.query.search || "";
+    res.locals.priceRange=req.query.priceRange || "";
     next();
 });
 

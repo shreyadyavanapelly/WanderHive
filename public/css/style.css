@@ -103,26 +103,3 @@ body{
     color:red;
     cursor:pointer;
 }
-.searchcont{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    width:45%;
-    top:50%;
-    transform:translate(-50%,-50%);
-}
-.search-form{
-    display:flex;
-    gap:0.5rem;
-}
-.searchbar{
-    width:100%;
-}
-@media (max-width: 768px) {
-  .searchcont {
-    position: static;
-    transform: none;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-}

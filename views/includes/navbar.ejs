@@ -1,39 +1,66 @@
-<nav class="navbar navbar-expand-md bg-body-tertiary sticky-top" style="margin-bottom: 2rem;">
-  <div class="container-fluid position-relative">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass main-icon"></i></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top mb-4">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass main-icon"></i>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav" aria-controls="navbarNav"
+      aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="searchcont ">
-<form class="search-form" role="search">
-        <input class="form-control  searchbar" type="search" placeholder="Search" aria-label="Search"/>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <form method="GET" action="/listings"
+        class="d-flex order-lg-2 order-3 w-75 mt-3 mt-lg-0 justify-content-center mx-lg-3"
+        role="search">
+
+        <input
+          class="form-control me-2"
+          type="search"
+          name="search"
+          placeholder="Search by title or location"
+          value="<%= search || '' %>"
+        >
+
+        <select name="priceRange" class="form-select me-2">
+          <option value="" <%= !priceRange ? 'selected' : '' %>>Any Price</option>
+          <option value="0-1000" <%= priceRange === '0-1000' ? 'selected' : '' %>>Below ₹1000</option>
+          <option value="1000-3000" <%= priceRange === '1000-3000' ? 'selected' : '' %>>₹1000–₹3000</option>
+          <option value="3000-5000" <%= priceRange === '3000-5000' ? 'selected' : '' %>>₹3000–₹5000</option>
+          <option value="5000-10000" <%= priceRange === '5000-10000' ? 'selected' : '' %>>₹5000–₹10000</option>
+          <option value="10000+" <%= priceRange === '10000+' ? 'selected' : '' %>>Above ₹10000</option>
+        </select>
+
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
-</div>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav  ms-auto">
-         <li class="nav-item">
+
+      <ul class="navbar-nav ms-lg-auto order-lg-3 order-2">
+        <li class="nav-item">
           <a class="nav-link" href="/listings/new">Airbnb your home</a>
         </li>
-        <% if(!curruser){ %>
-        <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="/signup"><b>Signup</b></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/login"><b>Login</b></a>
-        </li>
-        <%}%>
 
-         <% if(curruser){ %>
-        <li class="nav-item">
-          <a class="nav-link" href="/favourites">My favourites</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/logout"><b>Logout</b></a>
-        </li>
-          <%}%>
+        <% if (!curruser) { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/signup"><b>Signup</b></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/login"><b>Login</b></a>
+          </li>
+        <% } %>
+
+        <% if (curruser) { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/favourites">My favourites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/logout"><b>Logout</b></a>
+          </li>
+        <% } %>
       </ul>
-       </div>
+
     </div>
+  </div>
 </nav>
-  
